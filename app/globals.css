@@ -19,6 +19,14 @@ body {
   font-family: var(--font-archivo), "Segoe UI", sans-serif;
 }
 
+.animate-fade-up {
+  animation: fade-up 1s var(--animation-delay, 0s) ease forwards;
+}
+
+.animate-scroll-up {
+  animation: scroll-up var(--scroll-duration, 18s) linear infinite;
+}
+
 @keyframes logo-marquee {
   from {
     transform: translateX(0);
@@ -31,4 +39,44 @@ body {
 
 .marquee-track {
   animation: logo-marquee 20s linear infinite;
+}
+
+.testimonials-track {
+  animation: testimonials-marquee 28s linear infinite;
+}
+
+.testimonials-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes scroll-up {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes testimonials-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-33.3333%);
+  }
 }

@@ -1,12 +1,14 @@
 import Image from "next/image";
-import { Facebook, Instagram, Twitter, Globe } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { HeroSection } from "@/components/sections/hero-section";
 import { AboutSection } from "@/components/sections/about-section";
 import { ServicesSection } from "@/components/sections/services-section";
 import { PricingSection } from "@/components/sections/pricing-section";
+import { TestimonialsSection } from "@/components/sections/testimonials-section";
+import { ContactSection } from "@/components/sections/contact-section";
+import { FooterSection } from "@/components/sections/footer-section";
 
-const socialIcons = [Facebook, Instagram, Twitter, Globe];
+const socialIcons = ["\uf39e", "\uf16d", "\uf099", "\uf0d5"];
 const brandLogos = [
   "POWERLIFT",
   "SPARTAN GYM",
@@ -20,7 +22,7 @@ export function LandingPage() {
   const marqueeItems = [...brandLogos, ...brandLogos];
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#0c0e12] text-white">
+    <div className="relative min-h-screen w-full overflow-x-hidden bg-[#0c0e12] text-white">
       <Image
         className="pointer-events-none absolute top-0 left-[7%] z-10 h-auto w-25 sm:left-28 sm:w-35 lg:left-38.5 lg:w-48.5"
         src="/images/image-1.png"
@@ -33,8 +35,16 @@ export function LandingPage() {
       <div className="relative z-20 flex min-h-screen flex-col items-center pt-5">
         <SiteHeader />
 
-        <main className="relative w-full flex-1">
-          <section className="relative">
+        <main className="relative mt-4 w-full flex-1">
+          <Image
+            className="pointer-events-none absolute bottom-0 left-0 h-auto w-full"
+            src="/images/section.svg"
+            alt=""
+            width={1920}
+            height={205}
+          />
+
+          <section className="relative z-10">
             <HeroSection />
 
             <aside
@@ -45,16 +55,14 @@ export function LandingPage() {
                 <div className="w-0.75 rounded-[3px] bg-[#d5a310]" />
               </div>
 
-              <div className="absolute -left-2 top-[calc(50%-224px)] inline-flex flex-col items-center gap-12">
-                {socialIcons.map((Icon, index) => (
-                  <a
+              <div className="absolute -left-1.5 top-[calc(50%-224px)] inline-flex flex-col items-center justify-center gap-12">
+                {socialIcons.map((icon, index) => (
+                  <span
                     key={index}
-                    href="#"
-                    className="inline-flex -rotate-90 text-[#d5a310] transition-opacity hover:opacity-80"
-                    aria-label="social"
+                    className="inline-flex rotate-90 font-normal text-[#d5a310]"
                   >
-                    <Icon size={22} strokeWidth={2} />
-                  </a>
+                    <span className="text-[25px] leading-[37.5px]">{icon}</span>
+                  </span>
                 ))}
               </div>
 
@@ -86,6 +94,13 @@ export function LandingPage() {
           <AboutSection />
           <ServicesSection />
           <PricingSection />
+
+          <div className="mx-auto flex w-full max-w-[1240px] flex-col items-start gap-[100px] px-6 py-20">
+            <TestimonialsSection />
+            <ContactSection />
+          </div>
+
+          <FooterSection />
         </main>
       </div>
     </div>

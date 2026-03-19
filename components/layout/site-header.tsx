@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -15,22 +14,10 @@ export function SiteHeader() {
 
   return (
     <header className="relative z-30 w-full px-4 md:px-6 lg:px-0">
-      <nav className="mx-auto flex w-full max-w-323 items-center justify-between py-3">
-        <a
-          href="#"
-          aria-label="Fitness Sports Center home"
-          className="shrink-0"
-        >
-          <Image
-            src="/images/container.svg"
-            alt="Fitness Sports Center"
-            width={146}
-            height={53}
-            priority
-          />
-        </a>
+      <nav className="relative mx-auto flex w-full max-w-323 items-center justify-between py-3">
+        <div className="hidden md:block md:w-42 lg:w-52" aria-hidden />
 
-        <div className="hidden items-center gap-10 md:flex">
+        <div className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-6 lg:gap-10 md:flex">
           {navLinks.map((link) => (
             <button
               key={link}

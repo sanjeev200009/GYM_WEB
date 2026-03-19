@@ -55,7 +55,7 @@ export function AboutSection() {
 
             <p className="max-w-130 text-base leading-[1.75] text-white/70">
               At our fitness center, we believe every person has the potential
-              to conquer their limits. Whether you're just starting out or a
+              to conquer their limits. Whether you&apos;re just starting out or a
               seasoned athlete, we provide the tools, expertise, and community
               to help you reach your goals and transform your life.
             </p>
