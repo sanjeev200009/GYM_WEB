@@ -3,6 +3,7 @@ import { Facebook, Instagram, Twitter, Globe } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { HeroSection } from "@/components/sections/hero-section";
 import { AboutSection } from "@/components/sections/about-section";
+import { PricingSection } from "@/components/sections/pricing-section";
 
 const socialIcons = [Facebook, Instagram, Twitter, Globe];
 const brandLogos = [
@@ -82,6 +83,7 @@ export function LandingPage() {
           </section>
 
           <AboutSection />
+          <PricingSection />
         </main>
       </div>
     </div>
