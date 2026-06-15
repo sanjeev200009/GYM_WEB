@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Facebook, Instagram, Twitter, Globe } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { HeroSection } from "@/components/sections/hero-section";
 import { AboutSection } from "@/components/sections/about-section";
@@ -8,7 +9,7 @@ import { TestimonialsSection } from "@/components/sections/testimonials-section"
 import { ContactSection } from "@/components/sections/contact-section";
 import { FooterSection } from "@/components/sections/footer-section";
 
-const socialIcons = ["\uf39e", "\uf16d", "\uf099", "\uf0d5"];
+const socialIcons = [Facebook, Instagram, Twitter, Globe];
 const brandLogos = [
   "POWERLIFT",
   "SPARTAN GYM",
@@ -56,13 +57,15 @@ export function LandingPage() {
               </div>
 
               <div className="absolute -left-1.5 top-[calc(50%-224px)] inline-flex flex-col items-center justify-center gap-12">
-                {socialIcons.map((icon, index) => (
-                  <span
+                {socialIcons.map((Icon, index) => (
+                  <a
                     key={index}
-                    className="inline-flex rotate-90 font-normal text-[#d5a310]"
+                    href="#"
+                    aria-label="social"
+                    className="inline-flex -rotate-90 text-[#d5a310] transition-opacity hover:opacity-80"
                   >
-                    <span className="text-[25px] leading-[37.5px]">{icon}</span>
-                  </span>
+                    <Icon size={22} strokeWidth={2} />
+                  </a>
                 ))}
               </div>
 
@@ -98,6 +101,25 @@ export function LandingPage() {
           <div className="mx-auto flex w-full max-w-[1240px] flex-col items-start gap-[100px] px-6 py-20">
             <TestimonialsSection />
             <ContactSection />
+          </div>
+
+          <div className="relative z-30 h-22 overflow-hidden bg-[#d5a310]">
+            <div className="marquee-track flex h-full w-max items-center gap-12 px-8">
+              {marqueeItems.map((brand, index) => (
+                <div
+                  key={`bottom-${brand}-${index}`}
+                  className="inline-flex items-center gap-6"
+                >
+                  <span className="text-sm font-semibold tracking-[0.18em] text-[#0c0e12] md:text-base">
+                    {brand}
+                  </span>
+                  <span
+                    className="h-2 w-2 rounded-full bg-[#0c0e12]/70"
+                    aria-hidden
+                  />
+                </div>
+              ))}
+            </div>
           </div>
 
           <FooterSection />
